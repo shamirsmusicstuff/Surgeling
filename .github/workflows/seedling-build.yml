@@ -1,0 +1,70 @@
+name: Surge Seedling build
+
+on:
+  push:
+    branches: [seedling]
+  workflow_dispatch:
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  build:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Windows
+            os: windows-latest
+            cmake_args: -A x64
+          - name: macOS
+            os: macos-latest
+            cmake_args: "-DCMAKE_OSX_DEPLOYMENT_TARGET=11.0"
+          - name: Linux
+            os: ubuntu-latest
+            cmake_args: -GNinja
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Generate Seedling colourway skins
+        run: python3 scripts/seedling/make_skins.py
+
+      - name: Linux dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ninja-build libasound2-dev libxrandr-dev libxinerama-dev \
+            libxcursor-dev libxext-dev libxcomposite-dev libjack-jackd2-dev libgtk-3-dev \
+            libfreetype-dev libfontconfig1-dev
+
+      - name: Configure
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release ${{ matrix.cmake_args }}
+
+      - name: Build VST3 and Standalone
+        run: cmake --build build --config Release --target surge-xt_VST3 surge-xt_Standalone --parallel
+
+      - name: Test the randomizer (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          cmake --build build --config Release --target surge-testrunner --parallel
+          ./build/src/surge-testrunner/surge-testrunner "[seedling]"
+
+      - name: Collect
+        run: |
+          mkdir -p dist
+          cp -R build/src/surge-xt/surge-xt_artefacts/Release/VST3 dist/ 2>/dev/null || \
+            cp -R build/src/surge-xt/surge-xt_artefacts/VST3 dist/ 2>/dev/null || true
+          cp -R build/src/surge-xt/surge-xt_artefacts/Release/Standalone dist/ 2>/dev/null || \
+            cp -R build/src/surge-xt/surge-xt_artefacts/Standalone dist/ 2>/dev/null || true
+          cp -R resources/data dist/data
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: surge-seedling-${{ matrix.name }}
+          path: dist
