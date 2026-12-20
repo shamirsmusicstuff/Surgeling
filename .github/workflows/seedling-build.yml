@@ -9,10 +9,15 @@ defaults:
   run:
     shell: bash
 
+concurrency:
+  group: seedling-build-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build:
     name: ${{ matrix.name }}
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 90
     strategy:
       fail-fast: false
       matrix:
@@ -22,7 +27,7 @@ jobs:
             cmake_args: -A x64
           - name: macOS
             os: macos-latest
-            cmake_args: "-DCMAKE_OSX_DEPLOYMENT_TARGET=11.0"
+            cmake_args: "-DCMAKE_OSX_DEPLOYMENT_TARGET=11.0 -DCMAKE_OSX_ARCHITECTURES=arm64"
           - name: Linux
             os: ubuntu-latest
             cmake_args: -GNinja
