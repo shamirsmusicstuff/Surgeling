@@ -41,7 +41,7 @@ Or push the `seedling` branch to GitHub: `.github/workflows/seedling-build.yml` 
 Linux and uploads the VST3 plus the data folder.
 
 Surge reads skins and patches from its data folder, so copy `resources/data` there (Windows
-`C:\ProgramData\Surge XT`, macOS `/Library/Application Support/Surge XT`, Linux `/usr/share/Surge XT`)
+`C:\ProgramData\Surge XT`, macOS `/Library/Application Support/Surge XT`, Linux `/usr/share/surge-xt`)
 or the Seedling skins will not appear.
 
 ## Licence and naming

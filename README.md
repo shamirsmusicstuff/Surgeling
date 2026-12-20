@@ -1,3 +1,22 @@
+# Surge Seedling Version
+
+A personal fork of [Surge XT](https://surge-synth-team.org/surge-xt/) that adds a seeded patch
+randomizer, a set of colourway skins and an animated waves background. Everything else is stock
+Surge XT. This is **not** an official Surge release.
+
+![Surge Seedling Version after a Randomize: patch "Seedling Air Texture 24718" in the Indigo skin](docs/screenshots/seedling-randomized.png)
+
+*Seedling Indigo skin right after Randomize (New Seed). The patch name carries the archetype and seed.*
+
+![The Seedling submenu](docs/screenshots/seedling-menu.png)
+
+*Right-click the background, then Seedling: seeds, archetype, softness, Correct Tune and the waves toggle.*
+
+See [SEEDLING.md](SEEDLING.md) for what each option does and how to build it. This fork is GPL-3.0-or-later,
+like Surge XT. The original Surge XT README follows.
+
+---
+
 # Surge XT
 
 **If you are a musician looking to use Surge XT, please download the appropriate binary
