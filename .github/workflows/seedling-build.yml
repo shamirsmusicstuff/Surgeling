@@ -2,7 +2,7 @@ name: Surge Seedling build
 
 on:
   push:
-    branches: [seedling]
+    branches: [main]
   workflow_dispatch:
 
 defaults:
